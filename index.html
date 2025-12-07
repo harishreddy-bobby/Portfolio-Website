@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Harish Reddy | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #10172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-2: #a855f7;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.35);
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 42%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+
+    .page-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3.5rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.35));
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .logo-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent) 0, var(--accent-2) 55%, transparent 100%);
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0 2.75rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 0.7rem;
+      color: var(--muted);
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, var(--accent-2), var(--accent));
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.55);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.99);
+    }
+
+    .hero-aside {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 1.3rem 1.2rem 1.4rem;
+      border-radius: 28px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-role {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.78rem;
+    }
+
+    .pill {
+      padding: 0.5rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .pill-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .pill-value {
+      font-size: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .social-links a {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.32rem 0.7rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.96);
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 2.6rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-2), var(--accent));
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.85);
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 1rem 1rem 1rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle at top, var(--accent-soft), transparent 58%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .card-tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.82rem;
+      display: grid;
+      gap: 0.3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card ul li::before {
+      content: "▹";
+      color: var(--accent);
+      margin-right: 0.35rem;
+      font-size: 0.76rem;
+    }
+
+    /* Skills */
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+    }
+
+    .chip.highlight {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+      color: var(--text);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+
+    /* Contact */
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-info {
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .contact-info span {
+      display: block;
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-aside {
+        order: -1;
+      }
+      header {
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+      nav {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .page-wrapper {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <!-- Top Nav -->
+    <header>
+      <div class="logo">
+        <span class="logo-mark"></span>
+        Harish Reddy
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Computer Science Undergraduate · Developer
+          </div>
+          <p class="hero-subtitle">Building tech, communities & content</p>
+          <h1>
+            Hi, I'm <span>M. Harish Reddy</span> —  
+            a developer exploring software, AI & communities.
+          </h1>
+          <p>
+            I’m a Computer Science undergraduate at GITAM Hyderabad, interested in
+            software development, machine learning, and building tech communities.
+            I’ve worked on pediatrics healthcare ML research, organized large-scale
+            hackathons, and create tech content for thousands of learners.
+          </p>
+          <div class="hero-actions">
+            <a href="#experience" class="btn-primary">View Experience →</a>
+            <a href="#contact" class="btn-ghost">Let’s Connect</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div class="hero-card">
+            <div class="hero-tag">Profile Snapshot</div>
+            <div class="hero-name">M. Harish Reddy</div>
+            <div class="hero-role">Computer Science & Engineering · GITAM Hyderabad</div>
+
+            <div class="hero-meta">
+              <div class="pill">
+                <div class="pill-title">Current Role</div>
+                <div class="pill-value">Research Intern & Student Developer</div>
+              </div>
+              <div class="pill">
+                <div class="pill-title">Based In</div>
+                <div class="pill-value">Hyderabad, India</div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="mailto:mharishreddy995@gmail.com">Email</a>
+              <a href="tel:+918886083699">Call</a>
+              <a href="https://linkedin.com/in/harishreddy995" target="_blank">LinkedIn</a>
+              <a href="https://github.com/harishreddy-bobby" target="_blank">GitHub</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Education & Experience -->
+      <section id="experience">
+        <div class="section-header">
+          <h2 class="section-title">Experience & Education</h2>
+          <p class="section-subtitle">Research · Hackathons · Community building</p>
+        </div>
+
+        <div class="two-col">
+          <!-- Experience -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Research Intern</div>
+              <div class="card-meta">GITAM Hyderabad · Jul 2025 – Nov 2025</div>
+            </div>
+            <p class="card-tagline">Pediatrics Healthcare · Machine Learning Research</p>
+            <ul>
+              <li>Worked under <strong>Dr. Radha Karampudi</strong> on pediatrics healthcare ML research.</li>
+              <li>Assisted in data preprocessing, literature review, and model experimentation.</li>
+              <li>Contributed to initial research paper documentation and result analysis.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Event Coordinator · COGAAN Club</div>
+              <div class="card-meta">Jul 2024 – Nov 2024 · Hyderabad</div>
+            </div>
+            <p class="card-tagline">Open-Source Hackathons · Community & Events</p>
+            <ul>
+              <li>Organized India’s largest Open-Source Hackathon – <strong>Local Host Hyderabad</strong>.</li>
+              <li>Managed <strong>80+ participants</strong>, <strong>20+ teams</strong>, and <strong>20+ volunteers</strong>.</li>
+              <li>Promoted the club to <strong>1000+ freshers</strong> through induction events.</li>
+              <li>Conducted Tech Influencer Interaction with top Telugu tech creators.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.1rem;">
+          <div class="card-header">
+            <div class="card-title">Education</div>
+            <div class="card-meta">GITAM Hyderabad & Sri Chaitanya</div>
+          </div>
+          <ul>
+            <li><strong>B.Tech – Computer Science & Engineering</strong>, GITAM Hyderabad (2023 – Present)</li>
+            <li><strong>Intermediate – MPC</strong>, Sri Chaitanya (2021 – 2023)</li>
+            <li><strong>SSC</strong>, Sri Chaitanya (2020 – 2021)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Positions & Skills -->
+      <section id="skills">
+        <div class="section-header">
+          <h2 class="section-title">Positions & Skills</h2>
+          <p class="section-subtitle">Content · Development · Collaboration</p>
+        </div>
+
+        <div class="two-col">
+          <!-- Position of Responsibility -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Script Writer · Tech Content</div>
+              <div class="card-meta">2024 – Present</div>
+            </div>
+            <p class="card-tagline">
+              Content creation for <strong>@NiharDodagatta</strong> (540K+ subscribers).
+            </p>
+            <ul>
+              <li>Write engaging tech scripts tailored for YouTube & short-form content.</li>
+              <li>Create short educational Telugu-language tech content for large audiences.</li>
+              <li>Collaborate on topics around software, careers, and tech awareness.</li>
+            </ul>
+          </div>
+
+          <!-- Skills -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Technical & Soft Skills</div>
+              <div class="card-meta">Developer · Learner · Communicator</div>
+            </div>
+
+            <p class="card-tagline"><strong>Languages & Tools</strong></p>
+            <div class="chips" style="margin-bottom:0.75rem;">
+              <span class="chip highlight">C</span>
+              <span class="chip highlight">Python</span>
+              <span class="chip highlight">HTML</span>
+              <span class="chip highlight">CSS</span>
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">VS Code</span>
+              <span class="chip">Google Colab</span>
+              <span class="chip">MS Word</span>
+            </div>
+
+            <p class="card-tagline"><strong>Core CS Foundations</strong></p>
+            <div class="chips" style="margin-bottom:0.75rem;">
+              <span class="chip">Data Structures</span>
+              <span class="chip">OOP</span>
+              <span class="chip">Computer Networks</span>
+              <span class="chip">DBMS</span>
+              <span class="chip">Operating Systems</span>
+            </div>
+
+            <p class="card-tagline"><strong>Soft Skills</strong></p>
+            <div class="chips">
+              <span class="chip">Problem-solving</span>
+              <span class="chip">Communication</span>
+              <span class="chip">Time Management</span>
+              <span class="chip">Team Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section id="achievements">
+        <div class="section-header">
+          <h2 class="section-title">Achievements & Activities</h2>
+          <p class="section-subtitle">Learning from ecosystems & communities</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">TechFest @ Microsoft Bangalore</div>
+              <div class="card-meta">Workshops & Exposure</div>
+            </div>
+            <ul>
+              <li>Participated in sessions on <strong>AI, LLMs, App Development, and UI/UX</strong>.</li>
+              <li>Explored real-world applications of modern technologies.</li>
+              <li>Networked with students, professionals, and tech mentors.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Community & Clubs</div>
+              <div class="card-meta">Student Communities</div>
+            </div>
+            <ul>
+              <li>Active member of college tech communities and event teams.</li>
+              <li>Contributed to planning, marketing, and execution of tech events.</li>
+              <li>Community member at <strong>Student Tribe</strong>, exploring growth opportunities.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-header">
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">Let’s build something together</p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3>Open to collaborations, internships & tech conversations.</h3>
+            <p class="contact-text">
+              Whether it’s software development, ML research, hackathons or tech content,
+              I’d love to connect. Reach out for opportunities, projects, or just to talk tech.
+            </p>
+            <a href="mailto:mharishreddy995@gmail.com" class="btn-primary">Say Hello →</a>
+          </div>
+          <div class="contact-info">
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:mharishreddy995@gmail.com">mharishreddy995@gmail.com</a>
+            </div>
+            <div>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+918886083699">+91-8886083699</a>
+            </div>
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://linkedin.com/in/harishreddy995" target="_blank">
+                linkedin.com/in/harishreddy995
+              </a>
+            </div>
+            <div>
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/harishreddy-bobby" target="_blank">
+                github.com/harishreddy-bobby
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year">2025</span> M. Harish Reddy · Portfolio
+    </footer>
+  </div>
+</body>
+</html>
